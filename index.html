@@ -11,22 +11,22 @@
 <style>
   :root {
     --bg: #ffffff;
-    --fg: #1a1a1a;
-    --muted: #6b6b6b;
-    --faint: #9a9a9a;
-    --line: #e8e8e8;
-    --accent: #1f5fbf;
-    --tag-bg: #f3f3f3;
+    --fg: #1c1c1e;
+    --muted: #66666d;
+    --faint: #9c9ca3;
+    --line: #ebebee;
+    --accent: #2f4fb5;
+    --accent-2: #c2410c;
   }
   @media (prefers-color-scheme: dark) {
     :root {
-      --bg: #141414;
-      --fg: #e9e9e9;
-      --muted: #a3a3a3;
-      --faint: #777;
-      --line: #2a2a2a;
-      --accent: #7aaaf0;
-      --tag-bg: #222;
+      --bg: #131315;
+      --fg: #e8e8ea;
+      --muted: #a2a2aa;
+      --faint: #74747c;
+      --line: #28282c;
+      --accent: #8ea6f2;
+      --accent-2: #f59563;
     }
   }
   * { box-sizing: border-box; }
@@ -40,8 +40,9 @@
     line-height: 1.6;
   }
   a { color: var(--accent); text-decoration: none; }
-  a:hover { text-decoration: underline; }
-  main { max-width: 760px; margin: 0 auto; padding: 56px 20px 80px; }
+  a:hover { text-decoration: underline; text-underline-offset: 3px; }
+  ::selection { background: color-mix(in srgb, var(--accent) 22%, transparent); }
+  main { max-width: 780px; margin: 0 auto; padding: 64px 20px 80px; }
 
   /* Header */
   header { display: flex; gap: 32px; align-items: center; }
@@ -49,17 +50,18 @@
     width: 140px; height: 140px; border-radius: 50%;
     object-fit: cover; flex-shrink: 0;
   }
-  h1 { font-size: 28px; font-weight: 600; margin: 0 0 4px; letter-spacing: -0.01em; }
-  .role { color: var(--muted); margin: 0 0 12px; }
-  .bio { margin: 0 0 12px; }
-  .links { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 14px; }
+  h1 { font-size: 28px; font-weight: 600; margin: 0 0 2px; letter-spacing: -0.015em; }
+  .role { color: var(--accent); font-weight: 500; margin: 0 0 12px; }
+  .bio { margin: 0 0 12px; color: var(--muted); }
+  .links { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 14px; font-weight: 500; }
+  .links .quiet { color: var(--faint); font-weight: 400; }
 
   /* Sections */
-  section { margin-top: 48px; }
+  section { margin-top: 52px; }
   h2 {
-    font-size: 13px; font-weight: 600; text-transform: uppercase;
-    letter-spacing: 0.08em; color: var(--muted);
-    margin: 0 0 16px; padding-bottom: 8px; border-bottom: 1px solid var(--line);
+    font-size: 12.5px; font-weight: 600; text-transform: uppercase;
+    letter-spacing: 0.1em; color: var(--accent);
+    margin: 0 0 14px; padding-bottom: 8px; border-bottom: 1px solid var(--line);
   }
 
   /* Simple rows (news, awards, patents, talks) */
@@ -69,23 +71,22 @@
   .rows .sub { color: var(--muted); }
 
   /* Publications */
-  .pub { display: grid; grid-template-columns: 180px 1fr; gap: 20px; padding: 14px 0; }
+  .pub { display: grid; grid-template-columns: 260px 1fr; gap: 24px; padding: 18px 0; align-items: start; }
   .pub + .pub { border-top: 1px solid var(--line); }
-  .pub img {
-    width: 180px; aspect-ratio: 16 / 10; object-fit: cover;
-    border-radius: 6px; border: 1px solid var(--line); background: var(--tag-bg);
+  .pub .fig {
+    display: block; background: #fff; border: 1px solid var(--line); border-radius: 6px;
+    padding: 6px; margin-top: 3px;
   }
-  .pub .title { font-weight: 600; margin: 0 0 2px; line-height: 1.4; }
+  .pub .fig img { display: block; width: 100%; height: auto; }
+  .pub .title { font-weight: 600; margin: 0 0 3px; line-height: 1.4; }
   .pub .authors { margin: 0; color: var(--muted); font-size: 14px; }
   .pub .authors b { color: var(--fg); font-weight: 600; }
-  .pub .venue { margin: 2px 0 6px; font-size: 14px; }
-  .pub .venue em { font-style: normal; font-weight: 500; }
-  .badge {
-    display: inline-block; font-size: 11px; font-weight: 600; color: #b4441c;
-    margin-left: 6px; text-transform: uppercase; letter-spacing: 0.04em;
-  }
-  @media (prefers-color-scheme: dark) { .badge { color: #f0905f; } }
-  .pub .plinks { font-size: 14px; display: flex; flex-wrap: wrap; gap: 0 12px; }
+  .pub .venue { margin: 3px 0 6px; font-size: 14px; }
+  .pub .venue em { font-style: normal; font-weight: 600; color: var(--accent); }
+  .badge { font-size: 13px; font-weight: 600; color: var(--accent-2); margin-left: 6px; }
+  .pub .plinks { font-size: 14px; display: flex; flex-wrap: wrap; gap: 0 14px; }
+  .pub .plinks a::before { content: "["; color: var(--faint); }
+  .pub .plinks a::after { content: "]"; color: var(--faint); }
   .note { color: var(--faint); font-size: 13px; margin-top: 8px; }
 
   /* Experience / education */
@@ -95,19 +96,20 @@
   .proj { padding: 6px 0; }
   .proj p { margin: 0; }
   .proj .name { font-weight: 600; }
+  .proj .org { font-weight: 400; color: var(--muted); }
   .proj .desc { color: var(--muted); font-size: 14px; }
+  .hl { color: var(--accent-2); font-weight: 500; }
 
   footer {
     margin-top: 64px; padding-top: 16px; border-top: 1px solid var(--line);
     color: var(--faint); font-size: 13px; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap;
   }
 
-  @media (max-width: 600px) {
-    main { padding: 36px 16px 64px; }
+  @media (max-width: 640px) {
+    main { padding: 40px 16px 64px; }
     header { flex-direction: column; align-items: flex-start; gap: 18px; }
     header img { width: 110px; height: 110px; }
-    .pub { grid-template-columns: 1fr; gap: 10px; }
-    .pub img { width: 100%; max-width: 360px; }
+    .pub { grid-template-columns: 1fr; gap: 12px; }
     .rows li, .cv li { grid-template-columns: 1fr; gap: 0; padding: 6px 0; }
   }
 </style>
@@ -123,14 +125,13 @@
       <p class="bio">
         I study how to understand and imitate human behavior with computer graphics and deep learning —
         text-to-motion synthesis, virtual agents, and crowd / multi-agent navigation.
-
       </p>
       <div class="links">
         <a href="mailto:seong_eun@korea.ac.kr">Email</a>
         <a href="https://scholar.google.com/citations?user=yLbYxuYAAAAJ&hl=ko">Google Scholar</a>
         <a href="https://github.com/seoneun">GitHub</a>
         <a href="https://www.linkedin.com/in/seong-eun-hong-538098172/">LinkedIn</a>
-        <a href="classic/" style="color:var(--muted)">Original (2025) version</a>
+        <a href="classic/" class="quiet">Original (2025) version</a>
       </div>
     </div>
   </header>
@@ -138,6 +139,7 @@
   <section>
     <h2>News</h2>
     <ul class="rows">
+      <li><span class="when">2026.11</span><span><span class="hl">2nd place</span> in the <a href="https://quantiphy.stanford.edu/competition/index.html">QuantiPhy Challenge</a> (Open-Weight Track), <b>NeurIPS 2026</b> Competition.</span></li>
       <li><span class="when">2026.09</span><span>One paper accepted to <b>NeurIPS 2026</b>.</span></li>
       <li><span class="when">2026.09</span><span>Awarded the NRF Ph.D. Fellowship.</span></li>
       <li><span class="when">2026.01</span><span>One paper accepted to <b>ICLR 2026</b>.</span></li>
@@ -151,16 +153,20 @@
     <h2>Publications</h2>
 
     <div class="pub">
-      <img src="image/NeurIPS.png" alt="" loading="lazy">
+      <div class="fig"><img src="image/NeurIPS.png" alt="" loading="lazy"></div>
       <div>
         <p class="title">Seeing Beyond the Next Step: World-Model-Guided Human-Like Navigation in Multi-Agent Scenes</p>
         <p class="authors"><b>Seong-Eun Hong</b>*, Juyeong Hwang*, Jinhyun Kim, Hanyoung Jang, HyeongYeop Kang</p>
         <p class="venue"><em>NeurIPS 2026</em></p>
+        <div class="plinks">
+          <a href="https://arxiv.org/abs/2611.07730">Paper</a>
+          <a href="https://seoneun.github.io/-NeurIPS-2026-Seeing-Beyond-the-Next-Step/">Project Page</a>
+        </div>
       </div>
     </div>
 
     <div class="pub">
-      <img src="image/ICLR.png" alt="" loading="lazy">
+      <div class="fig"><img src="image/ICLR.png" alt="" loading="lazy"></div>
       <div>
         <p class="title">Event-T2M: Event-level Conditioning for Complex Text-to-Motion Synthesis</p>
         <p class="authors"><b>Seong-Eun Hong</b>*, Jaeyoung Seon*, Juyeong Hwang, JongHwan Shin, HyeongYeop Kang</p>
@@ -174,7 +180,7 @@
     </div>
 
     <div class="pub">
-      <img src="image/CVM.png" alt="" loading="lazy">
+      <div class="fig"><img src="image/CVM.png" alt="" loading="lazy"></div>
       <div>
         <p class="title">ORACLE: Orchestrate NPC Daily Activities using Contrastive Learning with Transformer-CVAE</p>
         <p class="authors"><b>Seong-Eun Hong</b>, Juyeong Hwang, Ryunha Lee, HyeongYeop Kang</p>
@@ -183,7 +189,7 @@
     </div>
 
     <div class="pub">
-      <img src="image/WACV.png" alt="" loading="lazy">
+      <div class="fig"><img src="image/WACV.png" alt="" loading="lazy"></div>
       <div>
         <p class="title">BiPO: Bidirectional Partial Occlusion Network for Text-to-Motion Synthesis</p>
         <p class="authors"><b>Seong-Eun Hong</b>, Soobin Lim, Juyeong Hwang, Minwook Chang, HyeongYeop Kang</p>
@@ -198,7 +204,7 @@
     </div>
 
     <div class="pub">
-      <img src="image/Siggraphasia.png" alt="" loading="lazy">
+      <div class="fig"><img src="image/Siggraphasia.png" alt="" loading="lazy"></div>
       <div>
         <p class="title">How Does a Virtual Agent Decide Where to Look? Symbolic Cognitive Reasoning for Embodied Head Rotation</p>
         <p class="authors">Juyeong Hwang*, <b>Seong-Eun Hong</b>*, Jaeyoung Seon, HyeongYeop Kang</p>
@@ -213,7 +219,7 @@
     </div>
 
     <div class="pub">
-      <img src="image/AACL.PNG" alt="" loading="lazy">
+      <div class="fig"><img src="image/AACL.PNG" alt="" loading="lazy"></div>
       <div>
         <p class="title">Post-Training with Interrogative Sentences for Enhancing BART-based Korean Question Generator</p>
         <p class="authors">Gyu-Min Park, <b>Seong-Eun Hong</b>, Seong-Bae Park</p>
@@ -249,15 +255,15 @@
   <section>
     <h2>Projects</h2>
     <div class="proj">
-      <p class="name">Autonomous Driving Simulator <span class="sub" style="font-weight:400;color:var(--muted)">· Kakao Mobility</span></p>
-      <p class="desc">Built RePT, a multi-agent traffic simulation model that ranked 1st on the WOSAC 2025 leaderboard at the time.</p>
+      <p class="name">Autonomous Driving Simulator <span class="org">· Kakao Mobility</span></p>
+      <p class="desc">Built RePT, a multi-agent traffic simulation model that ranked <span class="hl">1st on the WOSAC 2025 leaderboard</span> at the time.</p>
     </div>
     <div class="proj">
-      <p class="name">Text-to-Motion Generation <span style="font-weight:400;color:var(--muted)">· with NCSOFT</span></p>
-      <p class="desc">High-fidelity motion synthesis from natural language. BiPO ranked 1st on HumanML3D at the time.</p>
+      <p class="name">Text-to-Motion Generation <span class="org">· with NCSOFT</span></p>
+      <p class="desc">High-fidelity motion synthesis from natural language. BiPO ranked <span class="hl">1st on HumanML3D</span> at the time.</p>
     </div>
     <div class="proj">
-      <p class="name">Uncertainty-Aware Self-Growing Agent <span style="font-weight:400;color:var(--muted)">· with ETRI</span></p>
+      <p class="name">Uncertainty-Aware Self-Growing Agent <span class="org">· with ETRI</span></p>
       <p class="desc">Agents that recognize their own uncertainty and ask questions to resolve ambiguity.</p>
     </div>
   </section>
@@ -265,6 +271,7 @@
   <section>
     <h2>Awards</h2>
     <ul class="rows">
+      <li><span class="when">2026</span><span>2nd Place, Open-Weight Track, <a href="https://quantiphy.stanford.edu/competition/index.html">QuantiPhy Challenge</a> · NeurIPS 2026 Competition</span></li>
       <li><span class="when">2026</span><span>Ph.D. Fellowship, National Research Foundation of Korea</span></li>
       <li><span class="when">2025</span><span>Best Paper Award, KCGS 2025</span></li>
       <li><span class="when">2022</span><span>Best Paper Award, KSC 2022</span></li>
